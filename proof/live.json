@@ -1,0 +1,17 @@
+{
+  "model": "kimi-k3.1-pro",
+  "response_model_matches": true,
+  "http": 200,
+  "elapsed_ms": 12477,
+  "usable": 3,
+  "sample": "面是好吃，可汤全洒了，袋子里都是，怎么吃？",
+  "category": "差评",
+  "drafts": [
+    "抱歉让您遇到这种事，汤全洒进袋子确实没法好好吃。我们会核查出餐封口、汤面分装和交接流程，也记下您对味道的认可。",
+    "对不起，汤洒满袋子影响用餐了。我们会核查汤面分装、封口和出餐交接，避免再出现类似情况。",
+    "不好意思，让您收到汤全洒漏的面，实在影响用餐。我们会逐项核查汤碗封口、分装固定与打包交接记录，并针对性改进。"
+  ],
+  "confirmation": "PIN required, cancelled, no message sent",
+  "api_calls": 1,
+  "direct_browser_calls": 0
+}

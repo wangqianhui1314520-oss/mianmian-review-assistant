@@ -1,0 +1,6 @@
+* text=auto
+*.cmd text eol=crlf
+*.png binary
+web/work.js linguist-generated
+web/style.css linguist-generated
+package-lock.json linguist-generated

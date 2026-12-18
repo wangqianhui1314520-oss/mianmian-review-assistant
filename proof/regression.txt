@@ -1,0 +1,6 @@
+DEVELOPMENT 50/50
+NEW 28/30 [9, 23]
+QWEN local model running, review returned: 差评
+UI 4 sizes, 3 tones, alert, masking, filters, cancel, save, receipt, PIN, manual, eval/export: PASS
+AUTH 403; RISK 13/13; STORED 150/150; RESTART OK; STALE/CANCEL 409; CONCURRENT [200, 409, 409]
+PASS

@@ -1,0 +1,21 @@
+{
+  "name": "mianmian-review-assistant",
+  "version": "1.0.0",
+  "description": "Local-first restaurant review inbox with optional Kimi drafts and owner approval",
+  "scripts": {
+    "test": "tsc --noEmit --skipLibCheck --jsx react --esModuleInterop --target es2022 --moduleResolution bundler --module esnext src/main.tsx",
+    "build": "npm test && esbuild src/main.tsx --bundle --minify --outfile=web/work.js && tailwindcss --content ./src/main.tsx -i src/style.css -o web/style.css --minify"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.25.12",
+    "lucide-react": "^0.545.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.9.3"
+  },
+  "private": true
+}
