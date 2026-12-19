@@ -1,3 +1,52 @@
+
+# 面面俱到 · 外卖评价回复助手（SAIG 2026 · #19）
+
+> 差评先提醒，AI 写草稿，店主定稿。为忙着出餐的小店设计的中文回评工作台（演示场景：陶仙居鱼籽炸酱面）。
+
+## 一、评委速览
+
+| 检查项 | 状态 | 说明 |
+| --- | --- | --- |
+| 📱 手机适配 | ✅ 达标 | `src/style.css` 响应式（`@media` 断点），窄屏可用 |
+| 🌗 白色 / 深色双主题 | ✅ 达标 | `web/theme-init.js` 首屏写入 + `src/style.css` 深色覆盖；页头 ☀/☾ 按钮，localStorage 记忆，跟随系统（本轮新增并重建 `web/`） |
+| 🐙 提交到 GitHub | ✅ 达标 | 即本仓库（公开），Releases 提供 Windows x64 包 |
+| 🧾 代码管理 | ✅ 达标 | Git 历史完整；前端源码 + 构建产物 + 测试证据齐全 |
+| 🤖 AI 模型声明 | ✅ 已写明 | 默认本地规则/策略（离线可用）；可选 **Kimi**（云端，经 `配置 Kimi 密钥.cmd` 按需启用）；`proof/live.json` 为真实接口调用记录 |
+| 🖥️ 前后端分离 | ✅ 达标 | 前端 React + TypeScript + Tailwind（`src/` → `web/` 构建产物）；后端 FastAPI（`app.py`） |
+| 🗄️ 数据库 | ✅ 达标 | SQLite（后端持久化） |
+| 🎬 演示视频 | ⚠️ 无独立视频 | `docs/DEMO.md` 5 分钟演示脚本 + `docs/screens/` 6 张截图 + Releases 可下载即用 |
+
+## 二、项目亮点
+
+- **差评先提醒 → AI 起草 → 店主审核**：三版草稿（亲切自然 / 简短直接 / 正式周到），六位码确认票，改稿后旧确认失效，防发错发重。
+- **离线也能用**：本地策略直接给出三种风格；云端失败不替换原稿；重复或未过检的候选会隐藏。
+- **经营洞察**：按漏装、配送、咸淡等主题统计中差评，点击可回看原话；逐条对照与误判筛选（含反讽漏判案例诚实披露）。
+- **证据公开**：`proof/live.json`（Kimi 单条实测 HTTP 200，3 条草稿，约 12.5s）、`proof/regression.txt`、`qa/` 校验脚本。
+
+## 三、文件清单与说明
+
+| 文件 / 目录 | 说明 |
+| --- | --- |
+| `README.md` | 本文件 + 原说明 |
+| `app.py` | FastAPI 主服务：路由、静态页、确认票校验 |
+| `engine.py` | 本地规则初判：好/中/差评分类与问题标签 |
+| `cloud_ai.py` | Kimi 云端调用（三版草稿） |
+| `local_ai.py` | 本地策略草稿（离线兜底） |
+| `vault.py` | 密钥 / 凭据保管 |
+| `samples.json` | 演示样例数据 |
+| `src/main.tsx` | React 前端全部界面（工作台 / 洞察 / 分类验收） |
+| `src/style.css` | Tailwind 源样式 + 深色主题覆盖 |
+| `web/` | 构建产物：`index.html`、`work.js`、`style.css`、`theme-init.js`、`logo.svg`、`noodles.svg` |
+| `docs/` | `API.md`（Kimi 接入）、`DEMO.md`（5 分钟演示）、`screens/` 6 张截图 |
+| `proof/` | `live.json`（真实 Kimi 调用）、`new-results.json`、`regression.txt` |
+| `qa/` | `live.py` / `offline.py` / `verify.py` 质量验证脚本与 `new.tsv` |
+| `legal/` | 第三方依赖许可证（React、FastAPI、Tailwind 等） |
+| `package.json` / `requirements.txt` / `配置 Kimi 密钥.cmd` | 前端构建 / 后端依赖 / 密钥配置脚本 |
+
+---
+
+<!-- ===== 以下为原 README 正文 ===== -->
+
 # 面面俱到 · 外卖评价回复助手
 
 **差评先提醒，AI 写草稿，店主定稿。** 为忙着出餐的小店设计的中文回评工作台。以陶仙居鱼籽炸酱面为演示场景，支持离线处理、按需调用 Kimi 和本机审核。
