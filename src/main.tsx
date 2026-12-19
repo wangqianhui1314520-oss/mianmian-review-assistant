@@ -36,10 +36,15 @@ function Overlay({title,children,close,wide=false}:{title:string,children:React.
 function Zone({all,scope,set}:{all:Row[],scope:number,set:(i:number)=>void}){
   return <div className="switcher">{['演示区','店铺区'].map((x,i)=><button key={i} title={i?'仅手动发布到外卖平台':'本机模拟收件'} className={scope===i?'selected':''} onClick={()=>set(i)}>{i?<Store size={15}/>:<FlaskConical size={15}/>}{x}</button>)}</div>
 }
+function ThemeButton(){
+  const [t,setT]=state<'light'|'dark'>(document.documentElement.dataset.theme==='dark'?'dark':'light')
+  const flip=()=>{const n=t==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('mianmian-theme',n)}catch(e){};setT(n)}
+  return <button className="icon" title={t==='dark'?'切换到浅色主题':'切换到深色主题'} aria-label="切换浅色/深色主题" onClick={flip}>{t==='dark'?'☀':'☾'}</button>
+}
 function Header({tab,go,open,sound,setSound}:{tab:number,go:(i:number)=>void,open:(s:string)=>void,sound:boolean,setSound:()=>void}){
   return <header><div className="shell between"><div className="brand"><img src="/static/logo.svg"/><b>面面俱到</b></div>
     <nav>{['评价工作台','经营洞察','分类验收'].map((t,i)=>{const I=[MessagesSquare,ChartNoAxesCombined,ClipboardCheck][i];return <button className={tab===i?'here':''} key={i} onClick={()=>go(i)}><I/>{t}</button>})}</nav>
-    <div className="flex gap-1 items-center"><button className="icon" aria-label="切换差评提示音" title={sound?'关闭差评提示音':'开启差评提示音'} onClick={setSound}>{sound?<Volume2/>:<VolumeX/>}</button><button className="icon" title="使用说明" aria-label="使用说明" onClick={()=>open('help')}><BookOpen/></button><button className="icon" aria-label="退出工作台" title="关闭本次本地服务" onClick={()=>open('exit')}><Power/></button><i className="line"/><button className="primary" onClick={()=>open('new')}><Plus size={18}/>录入评价</button></div>
+    <div className="flex gap-1 items-center"><button className="icon" aria-label="切换差评提示音" title={sound?'关闭差评提示音':'开启差评提示音'} onClick={setSound}>{sound?<Volume2/>:<VolumeX/>}</button><ThemeButton/><button className="icon" title="使用说明" aria-label="使用说明" onClick={()=>open('help')}><BookOpen/></button><button className="icon" aria-label="退出工作台" title="关闭本次本地服务" onClick={()=>open('exit')}><Power/></button><i className="line"/><button className="primary" onClick={()=>open('new')}><Plus size={18}/>录入评价</button></div>
   </div></header>
 }
 function Hero({rows,scope,show}:{rows:Row[],scope:number,show:(i:number)=>void}){

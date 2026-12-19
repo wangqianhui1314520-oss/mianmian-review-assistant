@@ -100,3 +100,29 @@ dialog.wide>.between{margin-bottom:12px}.kbMeta{gap:10px;margin-bottom:17px}.kbM
 .kList{display:grid;gap:10px}.option{display:block;text-align:left;white-space:normal;padding:12px 15px 13px;border-radius:11px;border:1px solid #e3e2db;color:#31332e;font-size:15px;font-weight:400;line-height:1.75;overflow-wrap:anywhere}.option b{font-size:13px;gap:8px;margin-bottom:4px;font-weight:600}.option b span{color:#898c80;font:12px 'Microsoft YaHei'}.option b svg{margin-left:auto}.option:hover{border-color:#8cad9c}.option.chosen{border-color:#42745c;background:#f1f7f2;box-shadow:inset 0 0 0 .5px #42745c}.option.chosen b{color:#235942}.kFooter{justify-content:space-between;margin-top:19px}.kMessage{margin-top:11px;color:#686d62;justify-content:flex-end;gap:5px}.disagree{color:#944016;font-size:14px;margin:8px 0}
 @media(max-width:760px){.kActions{gap:4px}.kActions .ai{font-size:12px;padding:5px}.kActions .ai svg{display:none}.kActions .kimiBtn{font-size:12px;padding:6px 8px;gap:4px}.kActions .kimiBtn svg{width:13px}.editor h2{font-size:16px}.editor h2>svg{display:none}dialog.wide{padding:14px}.kQuote{font-size:14px}.option{font-size:14px;padding:10px 12px}.kFooter{flex-wrap:wrap}.kFooter .kimiBtn,.kFooter .borderBtn{padding:7px 9px;font-size:13px}.kFooter .light{font-size:12px}.kbMeta{gap:6px;flex-wrap:wrap}}
 @media(max-height:800px){dialog.wide{padding-top:16px}.kList{gap:8px}.kQuote{margin-bottom:10px}.option{padding:9px 12px;font-size:14px}.kbMeta{margin-bottom:12px}.kFooter{margin-top:13px}}
+/* ===== 深色主题：html[data-theme='dark'] 时启用（默认浅色），由 theme-init.js 首屏前写入、页头 ☀/☾ 按钮切换 ===== */
+html[data-theme='dark']{color-scheme:dark;--red:#e0663f;--ink:#e9e6dd;--soft:#a3a196;--pale:#141512;--edge:#2e302b;--green:#5fbf97;background:#141512;color:var(--ink)}
+html[data-theme='dark'] body{background:#141512;color:var(--ink)}
+header{}
+html[data-theme='dark'] header{background:#1b1d19;border-bottom-color:#2e302b}
+html[data-theme='dark'] header .brand b{color:#e9e6dd}
+html[data-theme='dark'] nav button{color:#a9a79c}
+html[data-theme='dark'] .icon,html[data-theme='dark'] .light{color:#a9a79c}
+html[data-theme='dark'] .icon:hover,html[data-theme='dark'] .borderBtn:not(:disabled):hover,html[data-theme='dark'] .light:hover,html[data-theme='dark'] .switcher button:not(:disabled):hover{background:#262823}
+html[data-theme='dark'] .hero{background:linear-gradient(107deg,#2a2218 0%,#221d15 45%,#1c1914 98%);border-color:#3a3225}
+html[data-theme='dark'] .shopname h1{color:#e8d9c4}
+html[data-theme='dark'] .metrics button{color:#c9c3b5}
+html[data-theme='dark'] .card,html[data-theme='dark'] dialog{background:#1c1e1a;border-color:#2e302b;box-shadow:0 3px 7px #0006}
+html[data-theme='dark'] select{background:#1c1e1a;color:var(--ink);border-color:#393b34}
+html[data-theme='dark'] .borderBtn{background:#262823;color:#e0ddd2;border-color:#393b34}
+html[data-theme='dark'] .item{border-bottom-color:#262823}
+html[data-theme='dark'] .item:hover{background:#22251f}
+html[data-theme='dark'] .item.active{background:#2b2318}
+html[data-theme='dark'] .item p,html[data-theme='dark'] .item small{color:#a3a196}
+html[data-theme='dark'] .inTop,html[data-theme='dark'] .detailTop{border-color:#2a2c26}
+html[data-theme='dark'] .evidence span{background:#262823;color:#c9c3b5}
+html[data-theme='dark'] .filters .on{background:#e9e6dd;color:#141512}
+html[data-theme='dark'] .filters button{color:#a3a196}
+html[data-theme='dark'] .c2{color:#f19572;background:#3a2018}
+html[data-theme='dark'] .c1{color:#e2b563;background:#352a15}
+html[data-theme='dark'] .c0{color:#7fd0ac;background:#16322a}
